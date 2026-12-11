@@ -288,8 +288,9 @@
     height: 54%;
     border: 1px solid rgba(151, 233, 208, 0.2);
     border-radius: 50%;
-    transform: rotate(-21deg);
-    animation: orbit-glow 7s ease-in-out infinite;
+    transform-origin: center;
+    animation: orbit-spin 28s linear infinite, orbit-glow 7s ease-in-out infinite;
+    will-change: transform;
     pointer-events: none;
   }
 
@@ -329,6 +330,11 @@
   @keyframes orbit-glow {
     0%, 100% { opacity: 0.58; filter: drop-shadow(0 0 4px rgba(77, 215, 164, 0.08)); }
     50% { opacity: 1; filter: drop-shadow(0 0 12px rgba(77, 215, 164, 0.24)); }
+  }
+
+  @keyframes orbit-spin {
+    from { transform: rotate(-21deg); }
+    to { transform: rotate(339deg); }
   }
 
   .project-card {
