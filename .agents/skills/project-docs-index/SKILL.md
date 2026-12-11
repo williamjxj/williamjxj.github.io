@@ -16,7 +16,8 @@ surfaced by two different systems. Decide which one applies before editing.
 The library component is `client/public/js/documents-library.js` (shadow DOM; styles in
 `client/public/css/documents-library.css`). It owns search, topic/language filters, sorting, and
 catalog validation. It pairs English and Chinese editions when their filenames share a stem, then
-paginates six display rows at a time. Git Apps diagrams use compact cards. `Documents.tsx` only
+paginates six display rows at a time. Card titles follow each document's language; descriptions
+follow the selected site language. Git Apps diagrams use compact cards. `Documents.tsx` only
 imports that script and renders the element; there is no per-document card array in React or in
 the translations.
 

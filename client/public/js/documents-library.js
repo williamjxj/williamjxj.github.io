@@ -136,7 +136,8 @@ if (typeof window !== 'undefined' && !customElements.get('wj-documents-library')
       const isDownload=doc.format!=='HTML'&&doc.format!=='PDF';const a=el('a',`doc${doc.topic==='git-apps'?' doc-git-app':''}`);a.href=new URL(encodeURIComponent(doc.file),BASE).href;a.dataset.format=doc.format;
       if(isDownload)a.download=doc.file;else {a.target='_blank';a.rel='noopener noreferrer';}
       const icon=el('span','file-icon',doc.format);icon.setAttribute('aria-hidden','true');
-      const body=el('div','doc-body'),title=el('h4','',doc.title[this.locale]||doc.title.en),description=el('p','description',doc.description[this.locale]||doc.description.en),meta=el('div','meta');
+      const titleLocale=doc.language==='en'||doc.language==='zh'?doc.language:this.locale;
+      const body=el('div','doc-body'),title=el('h4','',doc.title[titleLocale]||doc.title[this.locale]||doc.title.en),description=el('p','description',doc.description[this.locale]||doc.description.en),meta=el('div','meta');
       const language=el('span','language',c[doc.language]);language.setAttribute('aria-label',`${c.language}: ${c[doc.language]}`);meta.append(language,el('span','',size(doc.bytes)));
       const date=el('time','',new Intl.DateTimeFormat(this.locale==='zh'?'zh-CN':'en-CA',{year:'numeric',month:'short',day:'numeric'}).format(new Date(doc.updated)));date.dateTime=doc.updated;date.title=c.modified;meta.append(date);
       for(const tag of doc.tags.slice(0,2))meta.append(el('span','tag',`· ${tag}`));body.append(title,description,meta);

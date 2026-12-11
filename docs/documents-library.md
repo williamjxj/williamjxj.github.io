@@ -5,6 +5,7 @@ The homepage `#documents` section and `/docs/` landing page share the searchable
 and six-row pagination. English and Chinese editions with matching filename stems are paired in
 two-column rows; the language filter can show an edition on its own. Its scoped stylesheet is
 `client/public/css/documents-library.css`.
+Each card title uses the document's own language, while its description follows the selected site language.
 Topics include Git Apps (interactive project diagrams), AI engineering, machine learning,
 frontend craft, and resources.
 
