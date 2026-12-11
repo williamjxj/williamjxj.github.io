@@ -6,6 +6,7 @@ and six-row pagination. English and Chinese editions with matching filename stem
 two-column rows; the language filter can show an edition on its own. Its scoped stylesheet is
 `client/public/css/documents-library.css`.
 Each card title uses the document's own language, while its description follows the selected site language.
+The default sort places English titles in A–Z order first, followed by Chinese titles; recently modified remains available as an option.
 Topics include Git Apps (interactive project diagrams), AI engineering, machine learning,
 frontend craft, and resources.
 

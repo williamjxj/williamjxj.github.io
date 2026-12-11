@@ -3,8 +3,8 @@ const PAGE_SIZE = 6;
 const TOPICS = ['all', 'ai', 'ml', 'frontend', 'resources', 'git-apps'];
 const PINNED_GIT_APP_FILES = ['agenticap-architecture-diagrams.html', 'agenticomni-architecture.html'];
 const COPY = {
-  en: {eyebrow:'THE REFERENCE SHELF',title:'Explore the collection',intro:'Handbooks, interactive explainers and technical notes.',files:'documents',topics:'Browse by topic',all:'All documents','git-apps':'Git Apps',ai:'AI engineering',ml:'Machine learning',frontend:'Frontend craft',resources:'Resources',search:'Search titles, topics or keywords…',searchLabel:'Search documents',language:'Document language',any:'All languages',en:'English',zh:'中文',und:'Unspecified',sortLabel:'Sort documents',recent:'Recently modified',az:'Title: A–Z',format:'File type',results:'results',reset:'Clear filters',open:'Read',download:'Download',empty:'No documents found',emptyBody:'Try another keyword or clear your filters.',previous:'Previous',next:'Next',page:'Page',of:'of',showing:'Showing',loading:'Loading the collection…',error:'The collection could not be loaded.',retry:'Try again',modified:'Modified',languageNote:'Document languages are shown on each file.'},
-  zh: {eyebrow:'技术资料库',title:'探索文档收藏',intro:'手册、交互演示与技术笔记，持续更新。',files:'份文档',topics:'按主题浏览',all:'全部文档','git-apps':'Git 项目',ai:'AI 工程',ml:'机器学习',frontend:'前端技术',resources:'其他资料',search:'搜索标题、主题或关键词…',searchLabel:'搜索文档',language:'文档语言',any:'全部语言',en:'English',zh:'中文',und:'未指定',sortLabel:'文档排序',recent:'最近修改',az:'标题排序',format:'文件类型',results:'个结果',reset:'清除筛选',open:'阅读',download:'下载',empty:'没有找到相关文档',emptyBody:'试试其他关键词，或清除筛选条件。',previous:'上一页',next:'下一页',page:'第',of:'/',showing:'显示',loading:'正在加载文档…',error:'文档列表加载失败。',retry:'重试',modified:'修改于',languageNote:'每份文档均标注其内容语言。'}
+  en: {eyebrow:'THE REFERENCE SHELF',title:'Explore the collection',intro:'Handbooks, interactive explainers and technical notes.',files:'documents',topics:'Browse by topic',all:'All documents','git-apps':'Git Apps',ai:'AI engineering',ml:'Machine learning',frontend:'Frontend craft',resources:'Resources',search:'Search titles, topics or keywords…',searchLabel:'Search documents',language:'Document language',any:'All languages',en:'English',zh:'中文',und:'Unspecified',sortLabel:'Sort documents',recent:'Recently modified',az:'English A–Z, then Chinese',format:'File type',results:'results',reset:'Clear filters',open:'Read',download:'Download',empty:'No documents found',emptyBody:'Try another keyword or clear your filters.',previous:'Previous',next:'Next',page:'Page',of:'of',showing:'Showing',loading:'Loading the collection…',error:'The collection could not be loaded.',retry:'Try again',modified:'Modified',languageNote:'Document languages are shown on each file.'},
+  zh: {eyebrow:'技术资料库',title:'探索文档收藏',intro:'手册、交互演示与技术笔记，持续更新。',files:'份文档',topics:'按主题浏览',all:'全部文档','git-apps':'Git 项目',ai:'AI 工程',ml:'机器学习',frontend:'前端技术',resources:'其他资料',search:'搜索标题、主题或关键词…',searchLabel:'搜索文档',language:'文档语言',any:'全部语言',en:'English',zh:'中文',und:'未指定',sortLabel:'文档排序',recent:'最近修改',az:'英文 A–Z，再按中文排序',format:'文件类型',results:'个结果',reset:'清除筛选',open:'阅读',download:'下载',empty:'没有找到相关文档',emptyBody:'试试其他关键词，或清除筛选条件。',previous:'上一页',next:'下一页',page:'第',of:'/',showing:'显示',loading:'正在加载文档…',error:'文档列表加载失败。',retry:'重试',modified:'修改于',languageNote:'每份文档均标注其内容语言。'}
 };
 
 export function selectDocuments(documents, state, locale = 'en') {
@@ -22,7 +22,13 @@ export function selectDocuments(documents, state, locale = 'en') {
       const bRank = PINNED_GIT_APP_FILES.indexOf(b.file);
       if (aRank !== bRank) return (aRank < 0 ? Infinity : aRank) - (bRank < 0 ? Infinity : bRank);
     }
-    if (state.sort === 'az') return (a.title[locale] || a.title.en).localeCompare(b.title[locale] || b.title.en,locale) || a.file.localeCompare(b.file);
+    if (state.sort === 'az') {
+      const languageOrder = {en:0,zh:1,und:2};
+      const languageDifference = languageOrder[a.language] - languageOrder[b.language];
+      if (languageDifference !== 0) return languageDifference;
+      const titleLocale = a.language === 'zh' ? 'zh' : 'en';
+      return (a.title[titleLocale] || a.title.en || a.title.zh).localeCompare(b.title[titleLocale] || b.title.en || b.title.zh,titleLocale) || a.file.localeCompare(b.file);
+    }
     if (state.sort === 'format') return a.format.localeCompare(b.format) || a.file.localeCompare(b.file);
     return b.updated.localeCompare(a.updated) || a.file.localeCompare(b.file);
   });
@@ -73,7 +79,7 @@ const download='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 if (typeof window !== 'undefined' && !customElements.get('wj-documents-library')) {
   customElements.define('wj-documents-library', class extends HTMLElement {
     static observedAttributes = ['lang'];
-    constructor() {super();this.attachShadow({mode:'open'});this.documents=[];this.state={query:'',topic:'all',language:'all',sort:'recent',page:1};this.status='loading';}
+    constructor() {super();this.attachShadow({mode:'open'});this.documents=[];this.state={query:'',topic:'all',language:'all',sort:'az',page:1};this.status='loading';}
     get locale() {return this.getAttribute('lang')==='zh'?'zh':'en';}
     connectedCallback() {this.renderShell();this.load();}
     disconnectedCallback() {this.controller?.abort();}
@@ -104,7 +110,7 @@ if (typeof window !== 'undefined' && !customElements.get('wj-documents-library')
       root.querySelectorAll('select').forEach(select=>select.addEventListener('change',event=>{this.state[event.target.dataset.filter]=event.target.value;this.state.page=1;this.renderResults();}));
       root.querySelector('.library').addEventListener('click',event=>{
         const topic=event.target.closest('[data-topic]');if(topic){this.state.topic=topic.dataset.topic;this.state.page=1;this.renderResults();}
-        const reset=event.target.closest('[data-reset]');if(reset){this.state={query:'',topic:'all',language:'all',sort:'recent',page:1};this.renderShell();this.shadowRoot.querySelector('input').focus();}
+        const reset=event.target.closest('[data-reset]');if(reset){this.state={query:'',topic:'all',language:'all',sort:'az',page:1};this.renderShell();this.shadowRoot.querySelector('input').focus();}
         const pager=event.target.closest('[data-page]');if(pager&&!pager.disabled){this.state.page+=Number(pager.dataset.page);this.renderResults();const first=this.shadowRoot.querySelector('.doc');if(first)first.focus({preventScroll:true});}
         if(event.target.closest('[data-retry]'))this.load();
       });
@@ -117,7 +123,7 @@ if (typeof window !== 'undefined' && !customElements.get('wj-documents-library')
       root.querySelectorAll('[data-count]').forEach(node=>{node.textContent=this.documents.filter(doc=>node.dataset.count==='all'||doc.topic===node.dataset.count).length;});
       root.querySelectorAll('[data-topic]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.topic===this.state.topic)));
       root.querySelector('.pager').hidden=true;
-      root.querySelector('[data-reset]').hidden=!(this.state.query||this.state.topic!=='all'||this.state.language!=='all'||this.state.sort!=='recent');
+      root.querySelector('[data-reset]').hidden=!(this.state.query||this.state.topic!=='all'||this.state.language!=='all'||this.state.sort!=='az');
       if(this.status!=='ready') {
         root.querySelector('#result-count').textContent=this.status==='loading'?c.loading:c.error;
         if(this.status==='error'){const retry=el('button','retry',c.retry);retry.type='button';retry.dataset.retry='';items.append(retry);}return;
