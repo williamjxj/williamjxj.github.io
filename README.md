@@ -123,7 +123,7 @@ williamjxj.github.io/
 
 ## 📚 Documents & Interactive References
 
-Documents live in `client/public/docs/` and are served as static files. Shared browser scripts live in `client/public/js/`; the catalog generator and its test live in `scripts/` and `tests/`:
+Published documents live in `client/public/docs/` and are served as static files. Keep each published document there once; the root `docs/` directory is for repository notes and documentation only. Shared browser scripts live in `client/public/js/`; the catalog generator and its test live in `scripts/` and `tests/`:
 
 - `index.html` — the `/docs/` landing page that lists every document.
 - `client/public/css/docs-shell.css` and `client/public/js/docs-shell.js` — the shared light navigation shell (home link, document

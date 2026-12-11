@@ -322,5 +322,23 @@
       "Interactive",
       "Examples"
     ]
+  },
+  "hybrid-retrieval-flow.html": {
+    "title": {
+      "en": "Hybrid Retrieval Flow",
+      "zh": "混合检索流程"
+    },
+    "description": {
+      "en": "A diagram of parallel dense and lexical retrieval, shared metadata and ACL filters, result fusion, and reranking.",
+      "zh": "展示稠密向量与词法检索并行召回、共享 metadata 与 ACL 过滤、结果融合和重排的流程图。"
+    },
+    "topic": "ai",
+    "language": "zh",
+    "tags": [
+      "RAG",
+      "Hybrid Search",
+      "Retrieval",
+      "Diagram"
+    ]
   }
 }

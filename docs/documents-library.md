@@ -8,6 +8,13 @@ two-column rows; the language filter can show an edition on its own. Its scoped 
 Topics include Git Apps (interactive project diagrams), AI engineering, machine learning,
 frontend craft, and resources.
 
+## Where documents live
+
+`client/public/docs/` is the single source directory for pages published on the website. Keep each
+published file there once and assign its category in `document-metadata.json`. The root `docs/`
+directory is reserved for repository notes such as this guide and project inventories; files there
+are not published.
+
 ## Git Apps diagram collection
 
 The **Git Apps / Git 项目** topic groups ten interactive workflow galleries. Each gallery opens

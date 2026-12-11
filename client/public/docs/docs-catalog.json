@@ -198,6 +198,29 @@
       "updated": "2026-11-24T23:39:39.413Z"
     },
     {
+      "id": "hybrid-retrieval-flow.html",
+      "file": "hybrid-retrieval-flow.html",
+      "title": {
+        "en": "Hybrid Retrieval Flow",
+        "zh": "混合检索流程"
+      },
+      "description": {
+        "en": "A diagram of parallel dense and lexical retrieval, shared metadata and ACL filters, result fusion, and reranking.",
+        "zh": "展示稠密向量与词法检索并行召回、共享 metadata 与 ACL 过滤、结果融合和重排的流程图。"
+      },
+      "topic": "ai",
+      "language": "zh",
+      "tags": [
+        "RAG",
+        "Hybrid Search",
+        "Retrieval",
+        "Diagram"
+      ],
+      "format": "HTML",
+      "bytes": 9827,
+      "updated": "2026-12-11T03:49:26.787Z"
+    },
+    {
       "id": "jinyong-finetune-qlora-architecture.html",
       "file": "jinyong-finetune-qlora-architecture.html",
       "title": {
