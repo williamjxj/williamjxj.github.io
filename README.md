@@ -153,6 +153,7 @@ This portfolio follows a **"Neural Networks" design theme** that combines:
 The hero background uses a CSS perspective grid, tilted to create depth, with violet and green ambient light. The grid fades toward the edges so it adds texture without competing with the hero copy or showcase card.
 
 Project cards pair locally optimized preview images with project summaries, technology tags, language indicators, and GitHub activity badges. Images use matching artwork from the selected-work portfolio or screenshots from each project's README.
+For the component structure, image preparation, and steps to add or reuse a card, see the [project card implementation guide](docs/project-card-pattern.md).
 
 ## 🌟 Key Highlights
 
