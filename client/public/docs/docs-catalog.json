@@ -332,6 +332,29 @@
       "updated": "2026-11-23T00:02:24.977Z"
     },
     {
+      "id": "skill-examples.html",
+      "file": "skill-examples.html",
+      "title": {
+        "en": "Local Skill Examples",
+        "zh": "本地技能示例"
+      },
+      "description": {
+        "en": "A visual field guide with small prompts and expected outcomes for 31 local Codex skills.",
+        "zh": "通过简短提示词、预期结果和交互预览，介绍 31 个本地 Codex 技能。"
+      },
+      "topic": "resources",
+      "language": "en",
+      "tags": [
+        "Codex",
+        "Skills",
+        "Interactive",
+        "Examples"
+      ],
+      "format": "HTML",
+      "bytes": 30812,
+      "updated": "2026-12-11T03:23:24.951Z"
+    },
+    {
       "id": "wenyan2video-architecture.html",
       "file": "wenyan2video-architecture.html",
       "title": {
@@ -358,7 +381,7 @@
       "file": "wuxia-jiangyunxing-architecture.html",
       "title": {
         "en": "Wuxia Jiangyunxing Architecture Diagrams",
-        "zh": "Wuxia Jiangyunxing 动态架构图集"
+        "zh": "姜云行金庸作品插画集"
       },
       "description": {
         "en": "Interactive diagrams for local PDF preprocessing, AutoDL OCR, text conversion, and chapter image-text assembly.",

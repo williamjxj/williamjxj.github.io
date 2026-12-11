@@ -13,7 +13,7 @@ from its document card and is also listed in the curated reader. Diagram counts 
 repository’s distinct implemented workflows; they intentionally vary by project:
 
 | Project | Workflow diagrams | Diagram count | Repository |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | AgenticAP | [Open diagrams](../client/public/docs/agenticap-architecture-diagrams.html) | 3 | [GitHub](https://github.com/williamjxj/AgenticAP) |
 | AgenticOmni | [Open diagrams](../client/public/docs/agenticomni-architecture.html) | 2 | [GitHub](https://github.com/williamjxj/AgenticOmni) |
 | LianHuanAI | [Open diagrams](../client/public/docs/lianhuanai-architecture.html) | 2 | [GitHub](https://github.com/williamjxj/LianHuanAI) |
