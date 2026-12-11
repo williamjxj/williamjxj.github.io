@@ -2,7 +2,9 @@
 
 The homepage `#documents` section and `/docs/` landing page share the searchable library in
 `client/public/js/documents-library.js`. It provides topic and language filters, sorting, search,
-and six-item pagination. Its scoped stylesheet is `client/public/css/documents-library.css`.
+and six-row pagination. English and Chinese editions with matching filename stems are paired in
+two-column rows; the language filter can show an edition on its own. Its scoped stylesheet is
+`client/public/css/documents-library.css`.
 Topics include Git Apps (interactive project diagrams), AI engineering, machine learning,
 frontend craft, and resources.
 
@@ -26,8 +28,9 @@ repository’s distinct implemented workflows; they intentionally vary by projec
 | RunningHub NSFW Generator | [Open diagrams](../client/public/docs/nsfw-app-architecture.html) | 5 | [GitHub](https://github.com/jxjwilliam/nsfw-app) |
 
 On `/docs/` and the homepage Documents section, select **Git Apps** in the topic filter to show
-this collection. The shared bilingual metadata and generated catalog provide the titles, links,
-and topic counts; keep the topic filter, metadata, catalog, and this list in sync when adding or
+this collection. These cards use a compact treatment to keep them secondary to the main
+references. The shared bilingual metadata and generated catalog provide the titles, links, and
+topic counts; keep the topic filter, metadata, catalog, and this list in sync when adding or
 removing a gallery.
 
 ## Add a document

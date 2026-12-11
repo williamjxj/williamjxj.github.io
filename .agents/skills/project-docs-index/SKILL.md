@@ -14,9 +14,11 @@ surfaced by two different systems. Decide which one applies before editing.
 | Reader shell | Top bar menu and prev/next footer on curated long-form HTML docs | `DOCS` in `client/public/js/docs-shell.js` |
 
 The library component is `client/public/js/documents-library.js` (shadow DOM; styles in
-`client/public/css/documents-library.css`). It owns search, topic/language filters, sorting,
-six-item pagination, and `validateCatalog`. `Documents.tsx` only imports that script and renders
-the element; there is no per-document card array in React or in the translations.
+`client/public/css/documents-library.css`). It owns search, topic/language filters, sorting, and
+catalog validation. It pairs English and Chinese editions when their filenames share a stem, then
+paginates six display rows at a time. Git Apps diagrams use compact cards. `Documents.tsx` only
+imports that script and renders the element; there is no per-document card array in React or in
+the translations.
 
 The reader shell is plain static CSS/JS: `client/public/css/docs-shell.css` and
 `client/public/js/docs-shell.js`. It styles only its own `docs-*` classes and does not restyle

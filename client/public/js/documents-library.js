@@ -22,6 +22,30 @@ export function selectDocuments(documents, state, locale = 'en') {
   });
 }
 
+/** Keep English and Chinese editions together when their filenames share a stem. */
+export function groupDocuments(documents) {
+  const buckets = new Map();
+  const position = new Map(documents.map((doc, index) => [doc.id, index]));
+  for (const doc of documents) {
+    const stem = doc.file.replace(/\.(html|pdf|docx|md|txt|pptx|xlsx)$/i, '').replace(/[-_.](en|zh)$/i, '');
+    const key = `${doc.topic}:${stem}`;
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(doc);
+  }
+
+  const groups = [];
+  for (const bucket of buckets.values()) {
+    const english = bucket.filter(doc => doc.language === 'en');
+    const chinese = bucket.filter(doc => doc.language === 'zh');
+    if (english.length === 1 && chinese.length === 1 && bucket.length === 2) {
+      groups.push([english[0], chinese[0]]);
+    } else {
+      groups.push(...bucket.map(doc => [doc]));
+    }
+  }
+  return groups.sort((a, b) => position.get(a[0].id) - position.get(b[0].id));
+}
+
 export function validateCatalog(data) {
   if (data?.version !== 1 || !Array.isArray(data.documents)) throw new Error('Invalid catalog');
   const seen = new Set();
@@ -93,15 +117,23 @@ if (typeof window !== 'undefined' && !customElements.get('wj-documents-library')
         if(this.status==='error'){const retry=el('button','retry',c.retry);retry.type='button';retry.dataset.retry='';items.append(retry);}return;
       }
       const results=selectDocuments(this.documents,this.state,this.locale);
-      const pages=Math.max(1,Math.ceil(results.length/PAGE_SIZE));this.state.page=Math.max(1,Math.min(pages,this.state.page));
       root.querySelector('#result-count').textContent=`${results.length} ${c.results} · ${c.languageNote}`;
       if(!results.length){const empty=el('div','empty');empty.append(el('h4','',c.empty),el('p','',c.emptyBody));const button=el('button','reset',c.reset);button.type='button';button.dataset.reset='';empty.append(button);items.append(empty);return;}
+      const groups=groupDocuments(results);
+      const groupPages=Math.max(1,Math.ceil(groups.length/PAGE_SIZE));this.state.page=Math.max(1,Math.min(groupPages,this.state.page));
       const start=(this.state.page-1)*PAGE_SIZE;
-      for(const doc of results.slice(start,start+PAGE_SIZE))items.append(this.documentRow(doc,c));
-      if(results.length>PAGE_SIZE){root.querySelector('.pager').hidden=false;root.querySelector('#range').textContent=`${c.showing} ${start+1}–${Math.min(start+PAGE_SIZE,results.length)} / ${results.length}`;root.querySelector('#page-number').textContent=`${c.page} ${this.state.page} ${c.of} ${pages}`;root.querySelector('[data-page="-1"]').disabled=this.state.page===1;root.querySelector('[data-page="1"]').disabled=this.state.page===pages;}
+      for(const group of groups.slice(start,start+PAGE_SIZE)) {
+        if(group.length===1) items.append(this.documentRow(group[0],c));
+        else {
+          const pair=el('div','doc-pair');
+          group.forEach(doc=>pair.append(this.documentRow(doc,c)));
+          items.append(pair);
+        }
+      }
+      if(groups.length>PAGE_SIZE){root.querySelector('.pager').hidden=false;root.querySelector('#range').textContent=`${c.showing} ${start+1}–${Math.min(start+PAGE_SIZE,groups.length)} / ${groups.length}`;root.querySelector('#page-number').textContent=`${c.page} ${this.state.page} ${c.of} ${groupPages}`;root.querySelector('[data-page="-1"]').disabled=this.state.page===1;root.querySelector('[data-page="1"]').disabled=this.state.page===groupPages;}
     }
     documentRow(doc,c) {
-      const isDownload=doc.format!=='HTML'&&doc.format!=='PDF';const a=el('a','doc');a.href=new URL(encodeURIComponent(doc.file),BASE).href;a.dataset.format=doc.format;
+      const isDownload=doc.format!=='HTML'&&doc.format!=='PDF';const a=el('a',`doc${doc.topic==='git-apps'?' doc-git-app':''}`);a.href=new URL(encodeURIComponent(doc.file),BASE).href;a.dataset.format=doc.format;
       if(isDownload)a.download=doc.file;else {a.target='_blank';a.rel='noopener noreferrer';}
       const icon=el('span','file-icon',doc.format);icon.setAttribute('aria-hidden','true');
       const body=el('div','doc-body'),title=el('h4','',doc.title[this.locale]||doc.title.en),description=el('p','description',doc.description[this.locale]||doc.description.en),meta=el('div','meta');
