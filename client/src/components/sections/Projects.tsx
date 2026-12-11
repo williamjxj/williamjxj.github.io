@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTranslations } from "@/lib/translations";
 import { SectionHeading } from "@/components/sections/SectionHeading";
@@ -7,6 +7,8 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 type Project = {
   key: "agenticomni" | "agenticap" | "autobidder" | "imagesHub" | "lianhuanAI" | "faceSwap";
   icon: string;
+  image: string;
+  accent: string;
   repo: string;
   tags: string[];
   lang: string;
@@ -17,6 +19,8 @@ const FEATURED: Project[] = [
   {
     key: "agenticomni",
     icon: "📚",
+    image: "/projects/agenticomni.webp",
+    accent: "#568f91",
     repo: "agenticomni",
     tags: ["FastAPI", "RAG", "pgvector", "Document AI"],
     lang: "Python",
@@ -25,6 +29,8 @@ const FEATURED: Project[] = [
   {
     key: "agenticap",
     icon: "🧾",
+    image: "/projects/agenticap.webp",
+    accent: "#5278bf",
     repo: "agenticap",
     tags: ["FastAPI", "OCR", "RAG", "pgvector"],
     lang: "Python",
@@ -33,6 +39,8 @@ const FEATURED: Project[] = [
   {
     key: "lianhuanAI",
     icon: "🎨",
+    image: "/projects/lianhuan-ai.webp",
+    accent: "#b27158",
     repo: "LianHuanAI",
     tags: ["Python", "AI Images", "ComfyUI", "Storytelling"],
     lang: "Python",
@@ -41,6 +49,8 @@ const FEATURED: Project[] = [
   {
     key: "imagesHub",
     icon: "🖼️",
+    image: "/projects/images-hub.webp",
+    accent: "#7049dc",
     repo: "images-hub",
     tags: ["Next.js", "AI Chat", "Image Search", "Cloudflare R2"],
     lang: "TypeScript",
@@ -52,6 +62,8 @@ const OTHERS: Project[] = [
   {
     key: "autobidder",
     icon: "🤖",
+    image: "/projects/autobidder.webp",
+    accent: "#bf8650",
     repo: "AutoBidder",
     tags: ["TypeScript", "AI Agent", "Automation", "RAG"],
     lang: "TypeScript",
@@ -60,6 +72,8 @@ const OTHERS: Project[] = [
   {
     key: "faceSwap",
     icon: "🎭",
+    image: "/projects/face-swap.webp",
+    accent: "#cc668a",
     repo: "face-swap-poc",
     tags: ["Next.js 15", "React 19", "Supabase", "Payments"],
     lang: "JavaScript",
@@ -99,46 +113,73 @@ export default function Projects() {
       href={`https://github.com/williamjxj/${p.repo}`}
       target="_blank"
       rel="noreferrer"
-      className="project-card group flex h-full flex-col rounded-3xl border border-border/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:shadow-2xl hover:shadow-violet-950/30 sm:p-7"
+      className="project-card group flex h-full flex-col overflow-hidden rounded-3xl border border-border/90 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:shadow-2xl hover:shadow-violet-950/30"
     >
-      <div className="mb-4 flex items-start justify-between">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-500/10 bg-gradient-to-br from-violet-500/10 to-teal-500/10 text-xl">
-          {p.icon}
-        </span>
-        <Github
-          size={18}
-          className="mt-1 text-muted-foreground transition group-hover:text-accent"
+      <div className="relative isolate aspect-[2/1] overflow-hidden sm:aspect-[2.2/1]">
+        <img
+          src={p.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
         />
-      </div>
-      <h3 className={`font-bold text-foreground transition group-hover:text-accent ${large ? "text-lg" : "text-base"}`}>
-        {titleOf(p)}
-      </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-        {descOf(p)}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {p.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full border border-border bg-muted/60 px-2.5 py-1 font-mono text-[11px] text-muted-foreground"
-          >
-            {tag}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-90"
+          style={{
+            backgroundImage: `linear-gradient(180deg, ${p.accent}55 0%, transparent 52%), linear-gradient(0deg, rgba(7, 12, 23, 0.66), transparent 68%)`,
+          }}
+        />
+        <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-slate-950/35 px-3 py-1.5 font-mono text-[9px] tracking-[0.16em] text-white/90 backdrop-blur-md">
+          {language === "zh" ? "项目预览" : "PROJECT PREVIEW"}
+        </span>
+        <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-slate-950/35 text-white backdrop-blur-md transition group-hover:bg-white/20">
+          <Github size={16} />
+        </span>
+        <span className="absolute bottom-4 left-4 flex items-center gap-2 text-xs text-white/85">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-lg backdrop-blur-md">
+            {p.icon}
           </span>
-        ))}
+          <span className="font-mono text-[10px] tracking-wide">github.com / {p.repo}</span>
+        </span>
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4">
-        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span
-            className="h-2.5 w-2.5 rounded-full"
-            style={{ background: p.langColor }}
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="mb-2 flex items-start justify-between gap-3">
+          <h3 className={`font-bold text-foreground transition group-hover:text-accent ${large ? "text-lg" : "text-base"}`}>
+            {titleOf(p)}
+          </h3>
+          <ArrowUpRight
+            size={17}
+            className="mt-0.5 shrink-0 text-muted-foreground transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
           />
-          {p.lang}
-        </span>
-        <StarBadge repo={p.repo} />
-        <ForkBadge repo={p.repo} />
-        <span className="ml-auto text-xs font-medium text-accent opacity-70 transition group-hover:opacity-100">
-          GitHub
-        </span>
+        </div>
+        <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
+          {descOf(p)}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {p.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-border bg-muted/60 px-2.5 py-1 font-mono text-[11px] text-muted-foreground"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4">
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span
+              className="h-2.5 w-2.5 rounded-full"
+              style={{ background: p.langColor }}
+            />
+            {p.lang}
+          </span>
+          <StarBadge repo={p.repo} />
+          <ForkBadge repo={p.repo} />
+          <span className="ml-auto text-xs font-medium text-accent opacity-70 transition group-hover:opacity-100">
+            GitHub
+          </span>
+        </div>
       </div>
     </a>
   );

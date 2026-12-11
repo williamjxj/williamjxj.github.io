@@ -10,6 +10,7 @@ A modern, tech-forward portfolio website showcasing my work as a Senior Full-Sta
 
 - **🎨 Neural Networks Design Theme** - Tech-forward minimalism with cyberpunk aesthetics
 - **🌐 Perspective Hero Grid** - A tilted CSS wireframe grid with violet and green ambient glows
+- **🖼️ Project Preview Cards** - Responsive project cards with README screenshots or matching portfolio artwork
 - **⚡ Animated Statistics** - Dynamic counting animations for experience metrics
 - **🤖 Featured AI Projects** - Showcase of agentic AI, RAG systems, and ML workflows
 - **📱 Fully Responsive** - Optimized for all devices from mobile to desktop
@@ -20,9 +21,9 @@ A modern, tech-forward portfolio website showcasing my work as a Senior Full-Sta
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **Framework**: React 18 + TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS + shadcn/ui components
+- **Framework**: React 19 + TypeScript
+- **Build Tool**: Vite 7
+- **Styling**: Tailwind CSS v4 + shadcn/ui components
 - **Animations**: Framer Motion + GSAP
 - **Routing**: Wouter (lightweight React router)
 
@@ -64,7 +65,7 @@ pnpm dev
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
+The app will be available at `http://localhost:3000`
 
 ### Build for Production
 
@@ -141,15 +142,17 @@ curated in `client/public/js/docs-shell.js` for its menu and previous/next links
 
 ## 🎨 Design Philosophy
 
-This portfolio follows the **"Neural Networks" design theme** - a tech-forward minimalism approach that combines:
+This portfolio follows a **"Neural Networks" design theme** that combines:
 
-- **Dark Mode Primary**: Deep charcoal backgrounds (#0a0e27)
-- **Electric Accents**: Cyan (#00d9ff) and purple (#7c3aed) highlights
-- **Geometric Precision**: Clean layouts with subtle neon effects
-- **Interactive Elements**: Smooth animations and hover effects
+- **Slate Surfaces**: Deep charcoal and blue-slate backgrounds with light-mode support
+- **Brand Accents**: Violet, mint, and coral highlights
+- **Geometric Detail**: Perspective grids, soft glows, and layered project artwork
+- **Interactive Elements**: Responsive cards with image zoom, hover states, and scroll animations
 - **Data Visualization**: Emphasis on technical credibility
 
 The hero background uses a CSS perspective grid, tilted to create depth, with violet and green ambient light. The grid fades toward the edges so it adds texture without competing with the hero copy or showcase card.
+
+Project cards pair locally optimized preview images with project summaries, technology tags, language indicators, and GitHub activity badges. Images use matching artwork from the selected-work portfolio or screenshots from each project's README.
 
 ## 🌟 Key Highlights
 
@@ -160,11 +163,11 @@ Custom-built `useCountUp` hook that creates engaging number counting animations:
 - Fully responsive across all devices
 
 ### Featured Projects
-- **AgenticAP** - AI-native financial automation with RAG
-- **AgenticOmni** - Multi-modal document intelligence platform
-- **Agentic Proposal Engine** - AI-powered proposal automation
-- **Agentic LangGraph Accounting** - Intelligent accounting system
-- And more...
+- **AgenticOmni** - Enterprise document intelligence and RAG
+- **AgenticAP** - AI-powered invoice processing and accounts payable automation
+- **LianHuanAI** - Traditional Chinese comic generation
+- **Images Hub** - Multi-provider image search and cloud gallery
+- **AutoBidder** and **Face Swap POC** - AI proposal automation and image workflows
 
 ### Professional Experience
 20+ years across:
