@@ -9,6 +9,7 @@ A modern, tech-forward portfolio website showcasing my work as a Senior Full-Sta
 ## ✨ Features
 
 - **🎨 Neural Networks Design Theme** - Tech-forward minimalism with cyberpunk aesthetics
+- **🌐 Perspective Hero Grid** - A tilted CSS wireframe grid with violet and green ambient glows
 - **⚡ Animated Statistics** - Dynamic counting animations for experience metrics
 - **🤖 Featured AI Projects** - Showcase of agentic AI, RAG systems, and ML workflows
 - **📱 Fully Responsive** - Optimized for all devices from mobile to desktop
@@ -147,6 +148,8 @@ This portfolio follows the **"Neural Networks" design theme** - a tech-forward m
 - **Geometric Precision**: Clean layouts with subtle neon effects
 - **Interactive Elements**: Smooth animations and hover effects
 - **Data Visualization**: Emphasis on technical credibility
+
+The hero background uses a CSS perspective grid, tilted to create depth, with violet and green ambient light. The grid fades toward the edges so it adds texture without competing with the hero copy or showcase card.
 
 ## 🌟 Key Highlights
 

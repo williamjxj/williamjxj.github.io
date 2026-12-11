@@ -198,6 +198,31 @@
     -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 30%, transparent 75%);
   }
 
+  /* Perspective wireframe inspired by the Katzilla landing hero. */
+  .hero-network-grid {
+    inset: -30% -20% -8%;
+    transform: perspective(900px) rotateX(54deg) rotateZ(-5deg) scale(1.22);
+    transform-origin: 50% 46%;
+    background-image:
+      linear-gradient(rgba(46, 66, 98, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46, 66, 98, 0.2) 1px, transparent 1px),
+      radial-gradient(ellipse at 48% 42%, rgba(139, 92, 246, 0.16), transparent 43%),
+      radial-gradient(ellipse at 78% 68%, rgba(62, 207, 142, 0.12), transparent 40%);
+    background-size: 54px 54px, 54px 54px, 100% 100%, 100% 100%;
+    mask-image: radial-gradient(ellipse 88% 78% at 50% 48%, black 24%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 48%, black 24%, transparent 78%);
+    opacity: 0.56;
+  }
+
+  .dark .hero-network-grid {
+    background-image:
+      linear-gradient(rgba(201, 214, 235, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 214, 235, 0.2) 1px, transparent 1px),
+      radial-gradient(ellipse at 48% 42%, rgba(139, 92, 246, 0.2), transparent 43%),
+      radial-gradient(ellipse at 78% 68%, rgba(62, 207, 142, 0.16), transparent 40%);
+    opacity: 0.72;
+  }
+
   .dark .bg-grid {
     background-image:
       linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
